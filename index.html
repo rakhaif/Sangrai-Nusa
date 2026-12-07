@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangrai Nusa – Biji Kopi Sangrai Segar Nusantara</title>
+<meta name="description" content="Biji kopi sangrai segar dari petani Nusantara. Disangrai setelah pesanan masuk, dikirim 2 hari. Pesan mudah lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #231710;
+    --espresso-2: #35231A;
+    --bg: #EDF0E8;
+    --surface: #F8FAF5;
+    --ink: #1D2B24;
+    --muted: #566359;
+    --line: #CBD3C7;
+    --green: #1F5C45;
+    --green-dark: #164532;
+    --gold: #D8B26E;
+    --roast-1: #D8B26E;
+    --roast-2: #B07D43;
+    --roast-3: #7E4F2A;
+    --roast-4: #4F301D;
+    --roast-5: #2A1A11;
+    --wa: #1FA855;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  img, svg { max-width: 100%; }
+  a, button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #4FB58A; outline-offset: 2px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.1; }
+
+  /* ===== Header ===== */
+  header.top { position: sticky; top: 0; z-index: 30; background: rgba(35,23,16,.96); backdrop-filter: blur(8px); color: #F4EFE6; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .brand svg { width: 34px; height: 24px; flex: none; }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a.link { text-decoration: none; color: #CFC6B8; font-size: .98rem; }
+  .nav a.link:hover { color: #fff; }
+  .head-actions { display: flex; align-items: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 600; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { background: #178F47; }
+  .btn-gold { background: var(--gold); color: var(--espresso); }
+  .btn-gold:hover { background: #E3C184; }
+  .btn-ghost { background: transparent; color: #F4EFE6; border: 1.5px solid rgba(244,239,230,.4); }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #0F3A2B; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .cart-btn { background: transparent; color: #F4EFE6; border: 1.5px solid rgba(244,239,230,.4); padding: 9px 14px; }
+  .cart-btn span { display: inline-block; min-width: 22px; text-align: center; background: var(--gold); color: var(--espresso); border-radius: 999px; font-size: .85rem; font-weight: 800; }
+  .menu-toggle { display: none; background: none; border: 1.5px solid rgba(244,239,230,.4); border-radius: 10px; width: 44px; height: 44px; color: #fff; font-size: 1.3rem; }
+
+  /* ===== Hero dengan latar biji kopi ===== */
+  .hero {
+    color: #F4EFE6; position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 85% 10%, rgba(216,178,110,.20), transparent 60%),
+      linear-gradient(180deg, rgba(35,23,16,.80), rgba(35,23,16,.97)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23ffffff' fill-opacity='.07'%3E%3Cellipse cx='42' cy='42' rx='18' ry='11' transform='rotate(-25 42 42)'/%3E%3Cellipse cx='132' cy='108' rx='18' ry='11' transform='rotate(30 132 108)'/%3E%3Cellipse cx='122' cy='28' rx='12' ry='8' transform='rotate(10 122 28)'/%3E%3Cellipse cx='38' cy='138' rx='12' ry='8' transform='rotate(-50 38 138)'/%3E%3C/g%3E%3C/svg%3E"),
+      var(--espresso);
+    padding: 84px 0 96px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 800; margin: 0 0 18px; max-width: 15ch; }
+  .hero p.lead { font-size: 1.12rem; color: #D5CBBB; max-width: 50ch; margin: 0 0 28px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-cta .btn { padding: 14px 22px; font-size: 1.02rem; }
+  .hero-note { margin-top: 18px; color: #B9AE9D; font-size: .92rem; }
+  .hero-card { background: rgba(248,250,245,.07); border: 1px solid rgba(244,239,230,.18); border-radius: 16px; padding: 24px; backdrop-filter: blur(4px); }
+  .hero-card h2 { margin: 0 0 14px; font-size: 1.15rem; }
+  .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .hero-card li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: #E4DCCD; }
+  .hero-card li b { display: block; color: #fff; }
+  .tick { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--espresso); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+
+  /* ===== Bar kepercayaan ===== */
+  .trustbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .trustbar .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .trust-item { padding: 22px 18px; border-right: 1px solid var(--line); }
+  .trust-item:last-child { border-right: 0; }
+  .trust-item b { display: block; }
+  .trust-item span { color: var(--muted); font-size: .92rem; }
+
+  /* ===== Section ===== */
+  section.block { padding: 72px 0 8px; }
+  .section-head { margin-bottom: 26px; max-width: 60ch; }
+  .section-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin: 0 0 8px; }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  /* Skala sangrai = filter */
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(35,23,16,.15); }
+  .scale button { border: 0; border-radius: 0; padding: 20px 12px 14px; text-align: left; color: #fff; font-weight: 600; min-height: 84px; position: relative; }
+  .scale button small { display: block; font-weight: 400; opacity: .88; margin-top: 2px; }
+  .scale button[data-level="1"] { background: var(--roast-1); color: var(--espresso); }
+  .scale button[data-level="2"] { background: var(--roast-2); }
+  .scale button[data-level="3"] { background: var(--roast-3); }
+  .scale button[data-level="4"] { background: var(--roast-4); }
+  .scale button[data-level="5"] { background: var(--roast-5); }
+  .scale button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--surface); }
+  .filter-info { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 20px; color: var(--muted); }
+  .scale-reset { background: none; border: 0; color: var(--green); text-decoration: underline; padding: 4px 0; font-weight: 600; }
+
+  /* Produk */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(35,23,16,.06); }
+  .card-art { height: 120px; display: grid; place-items: center; }
+  .card-art svg { width: 120px; height: 80px; }
+  .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h3 { margin: 0; font-size: 1.3rem; }
+  .origin { color: var(--muted); margin: 0; font-size: .95rem; }
+  .notes { margin: 0; }
+  .roast-tag { display: inline-block; align-self: flex-start; font-size: .82rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #E3E8DD; color: var(--ink); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  label.field { display: flex; flex-direction: column; font-size: .82rem; color: var(--muted); gap: 4px; }
+  select { padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+  .buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .price { font-weight: 800; font-size: 1.2rem; }
+  .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .card-actions .btn { padding: 10px 8px; font-size: .92rem; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--green); color: var(--green); }
+  .btn-outline:hover { background: var(--green); color: #fff; }
+  .empty { padding: 28px 0; color: var(--muted); }
+
+  /* Keunggulan */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .why-item h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .why-item p { margin: 0; color: var(--muted); }
+
+  /* Cara pesan */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--green); padding-top: 14px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; margin-bottom: 10px; }
+  .steps b { display: block; margin-bottom: 4px; }
+  .steps span { color: var(--muted); font-size: .96rem; }
+
+  /* Testimoni */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .quote { background: var(--espresso); color: #EFE8DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .quote p { margin: 0; }
+  .quote .who { color: #BDB19F; font-size: .92rem; margin-top: auto; }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+
+  /* FAQ */
+  .faq { max-width: 780px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  /* CTA kontak */
+  .contact { margin: 72px 0 0; background:
+      linear-gradient(180deg, rgba(35,23,16,.92), rgba(35,23,16,.97)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23ffffff' fill-opacity='.07'%3E%3Cellipse cx='42' cy='42' rx='18' ry='11' transform='rotate(-25 42 42)'/%3E%3Cellipse cx='132' cy='108' rx='18' ry='11' transform='rotate(30 132 108)'/%3E%3C/g%3E%3C/svg%3E"), var(--espresso);
+    color: #F4EFE6; padding: 64px 0; }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+  .contact h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin: 0 0 10px; }
+  .contact p { margin: 0 0 20px; color: #D5CBBB; max-width: 52ch; }
+  .contact-card { background: rgba(248,250,245,.07); border: 1px solid rgba(244,239,230,.18); border-radius: 14px; padding: 22px; }
+  .contact-card dl { margin: 0; display: grid; gap: 12px; }
+  .contact-card dt { color: #BDB19F; font-size: .85rem; }
+  .contact-card dd { margin: 0; font-weight: 600; }
+
+  footer { background: #1A100B; color: #A99D8B; padding: 26px 0 100px; font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Tombol WhatsApp melayang */
+  .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 25; display: flex; align-items: center; gap: 10px; background: var(--wa); color: #fff; text-decoration: none; padding: 13px 18px; border-radius: 999px; font-weight: 600; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+  .wa-float:hover { background: #178F47; }
+  .wa-float svg { width: 24px; height: 24px; }
+
+  /* Keranjang */
+  .overlay { position: fixed; inset: 0; background: rgba(20,12,8,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100%); background: var(--surface); z-index: 50; transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .drawer-head h2 { margin: 0; font-size: 1.3rem; }
+  .close { background: none; border: 0; font-size: 1.8rem; line-height: 1; padding: 4px 10px; }
+  .items { flex: 1; overflow-y: auto; padding: 8px 20px; }
+  .item { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .item strong { font-weight: 600; }
+  .item .meta { color: var(--muted); font-size: .9rem; }
+  .item .line-total { font-weight: 600; text-align: right; }
+  .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .qty button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
+  .remove { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; margin-left: 10px; }
+  .checkout { padding: 18px 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .checkout input, .checkout textarea { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .total-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .error { color: #A3261D; margin: 0; font-size: .9rem; min-height: 1.2em; }
+
+  /* ===== Responsif ===== */
+  @media (max-width: 960px) {
+    .hero-grid, .contact .wrap { grid-template-columns: 1fr; }
+    .why, .quotes { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .trustbar .wrap { grid-template-columns: repeat(2, 1fr); }
+    .trust-item:nth-child(2) { border-right: 0; }
+    .trust-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 820px) {
+    .menu-toggle { display: block; }
+    .nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--espresso); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px; display: none; border-top: 1px solid rgba(244,239,230,.15); }
+    .nav.open { display: flex; }
+    .nav a.link { padding: 14px 0; border-bottom: 1px solid rgba(244,239,230,.1); }
+    .head-actions .btn-wa { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 56px 0 64px; }
+    .scale { grid-template-columns: 1fr; }
+    .scale button { min-height: 64px; padding: 14px; }
+    .steps { grid-template-columns: 1fr; }
+    .hero-cta .btn { width: 100%; }
+    .wa-float span { display: none; }
+    .wa-float { padding: 14px; }
+    section.block { padding-top: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .overlay, .drawer, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 34 24" aria-hidden="true"><g transform="rotate(-20 17 12)"><ellipse cx="17" cy="12" rx="14" ry="9" fill="#D8B26E"/><path d="M5 12 C12 6, 22 18, 29 12" stroke="#231710" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>
+      Sangrai Nusa
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a class="link" href="#produk">Produk</a>
+      <a class="link" href="#keunggulan">Keunggulan</a>
+      <a class="link" href="#cara-pesan">Cara pesan</a>
+      <a class="link" href="#testimoni">Testimoni</a>
+      <a class="link" href="#faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-wa" data-wa="Halo Sangrai Nusa, saya mau tanya soal biji kopinya." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C6.8 2.5 2.5 6.5 2.5 11.5c0 2 .7 3.900 1.900 5.400L3.500 21.500l4.800-1.500c1.100.4 2.300.6 3.700.6 5.200 0 9.500-4 9.500-9S17.200 2.500 12 2.500Z"/></svg>
+        Chat WhatsApp
+      </a>
+      <button class="btn cart-btn" id="openCart" aria-label="Buka keranjang">Keranjang <span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Biji kopi sangrai segar langsung dari petani Nusantara.</h1>
+        <p class="lead">Setiap pesanan disangrai dalam batch kecil, dikemas dengan tanggal sangrai, lalu dikirim dalam 2 hari. Tanya atau pesan langsung lewat WhatsApp, dibalas oleh kami sendiri.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" data-wa="Halo Sangrai Nusa, saya mau pesan biji kopi. Boleh minta rekomendasi?" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+          <a class="btn btn-ghost" href="#produk">Lihat pilihan kopi</a>
+        </div>
+        <p class="hero-note">Jam layanan WhatsApp: setiap hari, 08.00 – 20.00 WIB.</p>
+      </div>
+      <aside class="hero-card" aria-label="Jaminan kami">
+        <h2>Kenapa pelanggan memesan di sini</h2>
+        <ul>
+          <li><span class="tick">&#10003;</span><div><b>Selalu segar</b>Disangrai setelah pesanan masuk, bukan stok lama.</div></li>
+          <li><span class="tick">&#10003;</span><div><b>Asal jelas</b>Nama kebun atau daerah tercantum di setiap kemasan.</div></li>
+          <li><span class="tick">&#10003;</span><div><b>Bisa digiling sesuai alatmu</b>Pilih biji utuh atau tingkat gilingan.</div></li>
+          <li><span class="tick">&#10003;</span><div><b>Ganti jika bermasalah</b>Kemasan rusak atau salah kirim kami ganti.</div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="trustbar">
+    <div class="wrap">
+      <div class="trust-item"><b>Sangrai per batch</b><span>Setelah pesanan masuk</span></div>
+      <div class="trust-item"><b>Dikirim 2 hari</b><span>Setelah pembayaran</span></div>
+      <div class="trust-item"><b>Tanggal sangrai</b><span>Tertera di tiap kemasan</span></div>
+      <div class="trust-item"><b>Respon cepat</b><span>Chat langsung ke pemilik</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="produk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pilih kopi sesuai tingkat sangrai</h2>
+        <p>Tekan salah satu tingkat sangrai untuk menyaring daftar. Tekan lagi untuk membatalkan.</p>
+      </div>
+      <div class="scale" role="group" aria-label="Tingkat sangrai" id="scale">
+        <button data-level="1" aria-pressed="false">Light<small>Asam segar, floral</small></button>
+        <button data-level="2" aria-pressed="false">Medium-light<small>Buah, manis ringan</small></button>
+        <button data-level="3" aria-pressed="false">Medium<small>Seimbang, karamel</small></button>
+        <button data-level="4" aria-pressed="false">Medium-dark<small>Cokelat, rempah</small></button>
+        <button data-level="5" aria-pressed="false">Dark<small>Pekat, pahit tebal</small></button>
+      </div>
+      <div class="filter-info">
+        <span id="resultInfo"></span>
+        <button class="scale-reset" id="resetFilter" hidden>Tampilkan semua</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Belum ada kopi untuk tingkat sangrai ini. Pilih tingkat lain di atas.</p>
+    </div>
+  </section>
+
+  <section class="block" id="keunggulan">
+    <div class="wrap">
+      <div class="section-head"><h2>Cara kami menjaga kualitas</h2><p>Tiga hal yang kami pegang di setiap pesanan.</p></div>
+      <div class="why">
+        <div class="why-item"><h3>Biji pilihan</h3><p>Biji hijau dibeli dari kelompok tani di Aceh, Bali, Flores, Sulawesi, Jawa Timur, dan Sumatra Utara, lalu disortir sebelum disangrai.</p></div>
+        <div class="why-item"><h3>Sangrai terkontrol</h3><p>Tiap batch dicatat suhu dan waktunya agar rasa konsisten dari pesanan ke pesanan.</p></div>
+        <div class="why-item"><h3>Kemasan menjaga aroma</h3><p>Dikemas dalam kantong zip dengan katup satu arah, supaya aroma tetap terjaga selama perjalanan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cara-pesan">
+    <div class="wrap">
+      <div class="section-head"><h2>Cara memesan</h2><p>Empat langkah, tidak perlu membuat akun.</p></div>
+      <ol class="steps">
+        <li><b>Pilih kopi</b><span>Tentukan ukuran dan jenis gilingan, lalu tambahkan ke keranjang.</span></li>
+        <li><b>Kirim lewat WhatsApp</b><span>Isi nama dan alamat, pesanan otomatis tersusun di chat.</span></li>
+        <li><b>Konfirmasi dan bayar</b><span>Kami konfirmasi total dan ongkos kirim, lalu kamu transfer.</span></li>
+        <li><b>Kopi disangrai dan dikirim</b><span>Estimasi sampai 2 hari setelah pembayaran, nomor resi kami kirim.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="testimoni">
+    <div class="wrap">
+      <div class="section-head"><h2>Kata pelanggan</h2></div>
+      <!-- GANTI dengan testimoni pelanggan asli sebelum website dipublikasikan -->
+      <div class="quotes">
+        <figure class="quote" style="margin:0"><div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Aromanya masih wangi sekali saat kemasan dibuka, rasanya beda dengan kopi dari supermarket.</p><figcaption class="who">Nama pelanggan, Kota</figcaption></figure>
+        <figure class="quote" style="margin:0"><div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Admin ramah dan membantu memilih gilingan yang pas untuk V60 saya.</p><figcaption class="who">Nama pelanggan, Kota</figcaption></figure>
+        <figure class="quote" style="margin:0"><div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Pengiriman cepat dan kemasannya rapi. Tanggal sangrainya jelas, jadi tenang.</p><figcaption class="who">Nama pelanggan, Kota</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Pertanyaan yang sering ditanyakan</h2></div>
+      <div class="faq">
+        <details><summary>Berapa lama kopi sampai?</summary><p>Kopi disangrai setelah pembayaran dikonfirmasi dan dikirim dalam 2 hari. Lama di perjalanan tergantung kota tujuan dan ekspedisi.</p></details>
+        <details><summary>Bagaimana cara membayar?</summary><p>Setelah pesanan masuk lewat WhatsApp, kami kirim total dan nomor rekening. Pesanan diproses setelah pembayaran diterima.</p></details>
+        <details><summary>Kopi mana yang cocok untuk pemula?</summary><p>Tingkat Medium (Bajawa atau Ijen) paling seimbang dan mudah dinikmati. Chat kami, nanti dibantu pilihkan sesuai alat seduhmu.</p></details>
+        <details><summary>Apa yang terjadi jika kemasan rusak atau salah kirim?</summary><p>Kirim foto kemasan lewat WhatsApp dalam 2 hari setelah barang diterima, kami ganti.</p></details>
+        <details><summary>Berapa lama kopi tahan setelah dibuka?</summary><p>Rasa terbaik dalam 4 sampai 6 minggu sejak tanggal sangrai. Simpan di tempat sejuk dan tertutup rapat, jauh dari sinar matahari.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <div>
+        <h2>Masih bingung memilih? Tanya langsung.</h2>
+        <p>Ceritakan cara kamu menyeduh kopi, kami bantu pilihkan biji dan gilingan yang cocok. Tanpa biaya dan tanpa kewajiban membeli.</p>
+        <a class="btn btn-wa" style="padding:14px 22px" data-wa="Halo Sangrai Nusa, saya butuh rekomendasi kopi." target="_blank" rel="noopener">Chat WhatsApp 0812-3943-4240</a>
+      </div>
+      <div class="contact-card">
+        <dl>
+          <div><dt>WhatsApp</dt><dd>0812-3943-4240</dd></div>
+          <div><dt>Jam layanan</dt><dd>Setiap hari, 08.00 – 20.00 WIB</dd></div>
+          <div><dt>Waktu pengiriman</dt><dd>2 hari setelah pembayaran</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> Sangrai Nusa. Semua hak dilindungi.</span>
+    <span>Biji kopi sangrai segar Nusantara</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Halo Sangrai Nusa, saya mau tanya." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C6.8 2.5 2.5 6.5 2.5 11.5c0 2 .7 3.900 1.900 5.400L3.500 21.500l4.800-1.500c1.100.4 2.300.6 3.700.6 5.200 0 9.500-4 9.500-9S17.200 2.500 12 2.500Z"/></svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Keranjang</h2>
+    <button class="close" id="closeCart" aria-label="Tutup keranjang">&times;</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="checkout">
+    <div class="total-row"><span>Total (belum termasuk ongkir)</span><span id="total">Rp0</span></div>
+    <input id="custName" type="text" placeholder="Nama penerima" autocomplete="name">
+    <textarea id="custAddr" rows="2" placeholder="Alamat pengiriman lengkap" autocomplete="street-address"></textarea>
+    <p class="error" id="formError" role="alert"></p>
+    <button class="btn btn-wa" id="checkoutBtn">Kirim pesanan lewat WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+  // ====== PENGATURAN TOKO ======
+  const WA_NUMBER = "6281239434240"; // 0812-3943-4240
+  const SIZES = [
+    { id: "250", label: "250 g", factor: 1 },
+    { id: "500", label: "500 g", factor: 1.9 },
+    { id: "1000", label: "1 kg", factor: 3.6 }
+  ];
+  const GRINDS = ["Biji utuh", "Kasar (French press)", "Sedang (V60, drip)", "Halus (espresso, moka pot)"];
+  // Harga dasar per 250 g (contoh, sesuaikan dengan harga asli)
+  const PRODUCTS = [
+    { id: "kintamani", name: "Kintamani Honey", origin: "Kintamani, Bali", level: 1, notes: "Jeruk, madu, bunga", price: 78000 },
+    { id: "gayo", name: "Gayo Wine", origin: "Takengon, Aceh", level: 2, notes: "Anggur merah, gula aren", price: 85000 },
+    { id: "bajawa", name: "Bajawa Natural", origin: "Bajawa, Flores", level: 3, notes: "Karamel, kacang, tembakau manis", price: 72000 },
+    { id: "ijen", name: "Ijen Raung", origin: "Bondowoso, Jawa Timur", level: 3, notes: "Cokelat susu, pisang, rempah", price: 68000 },
+    { id: "toraja", name: "Toraja Sapan", origin: "Tana Toraja, Sulawesi Selatan", level: 4, notes: "Cokelat pekat, kayu manis, herbal", price: 82000 },
+    { id: "mandailing", name: "Mandailing Gelap", origin: "Mandailing Natal, Sumatra Utara", level: 5, notes: "Kakao, kayu, pahit tebal", price: 74000 }
+  ];
+  const LEVEL_NAMES = { 1: "Light", 2: "Medium-light", 3: "Medium", 4: "Medium-dark", 5: "Dark" };
+  const LEVEL_COLORS = { 1: "#D8B26E", 2: "#B07D43", 3: "#7E4F2A", 4: "#4F301D", 5: "#2A1A11" };
+  const LEVEL_BG = { 1: "#F1E6CF", 2: "#EADCC6", 3: "#E3D2BD", 4: "#D9C7B5", 5: "#CDBBAA" };
+  // ==============================
+
+  const $ = id => document.getElementById(id);
+  const rupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const priceFor = (p, sizeId) => Math.round(p.price * SIZES.find(x => x.id === sizeId).factor / 1000) * 1000;
+  const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  // Semua elemen dengan data-wa langsung membuka WhatsApp
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); });
+
+  const bean = c => `<svg viewBox="0 0 120 80" aria-hidden="true"><g transform="rotate(-22 60 40)"><ellipse cx="60" cy="40" rx="36" ry="23" fill="${c}"/><path d="M26 40 C44 26, 76 54, 94 40" stroke="rgba(255,255,255,.35)" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg>`;
+
+  let filterLevel = null;
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem("sangrai-cart") || "[]"); } catch (e) { cart = []; }
+  const saveCart = () => { try { localStorage.setItem("sangrai-cart", JSON.stringify(cart)); } catch (e) {} };
+
+  function renderProducts() {
+    const list = PRODUCTS.filter(p => !filterLevel || p.level === filterLevel);
+    $("grid").innerHTML = list.map(p => `
+      <article class="card" data-id="${p.id}">
+        <div class="card-art" style="background:${LEVEL_BG[p.level]}">${bean(LEVEL_COLORS[p.level])}</div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p class="origin">${p.origin}</p>
+          <p class="notes">${p.notes}</p>
+          <span class="roast-tag">Sangrai ${LEVEL_NAMES[p.level]}</span>
+          <div class="opts">
+            <label class="field">Ukuran
+              <select class="sel-size">${SIZES.map(s => `<option value="${s.id}">${s.label}</option>`).join("")}</select>
+            </label>
+            <label class="field">Olahan
+              <select class="sel-grind">${GRINDS.map(g => `<option>${g}</option>`).join("")}</select>
+            </label>
+          </div>
+          <div class="buy"><span class="price">${rupiah(priceFor(p, SIZES[0].id))}</span></div>
+          <div class="card-actions">
+            <button class="btn btn-dark add">Ke keranjang</button>
+            <a class="btn btn-outline ask" target="_blank" rel="noopener" href="${waLink("Halo Sangrai Nusa, saya mau tanya tentang " + p.name + ".")}">Tanya via WA</a>
+          </div>
+        </div>
+      </article>`).join("");
+    $("empty").hidden = list.length > 0;
+    $("resultInfo").textContent = list.length + " jenis kopi" + (filterLevel ? " · sangrai " + LEVEL_NAMES[filterLevel] : "");
+    $("resetFilter").hidden = !filterLevel;
+  }
+
+  $("grid").addEventListener("change", e => {
+    if (!e.target.classList.contains("sel-size")) return;
+    const card = e.target.closest(".card");
+    const p = PRODUCTS.find(x => x.id === card.dataset.id);
+    card.querySelector(".price").textContent = rupiah(priceFor(p, e.target.value));
+  });
+
+  $("grid").addEventListener("click", e => {
+    if (!e.target.classList.contains("add")) return;
+    const card = e.target.closest(".card");
+    const id = card.dataset.id;
+    const size = card.querySelector(".sel-size").value;
+    const grind = card.querySelector(".sel-grind").value;
+    const existing = cart.find(i => i.id === id && i.size === size && i.grind === grind);
+    if (existing) existing.qty += 1; else cart.push({ id, size, grind, qty: 1 });
+    saveCart(); renderCart(); openCart();
+  });
+
+  function setFilter(level) {
+    filterLevel = level;
+    document.querySelectorAll("#scale button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.level) === filterLevel)));
+    renderProducts();
+  }
+  $("scale").addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const level = Number(btn.dataset.level);
+    setFilter(filterLevel === level ? null : level);
+  });
+  $("resetFilter").addEventListener("click", () => setFilter(null));
+
+  function cartTotal() {
+    return cart.reduce((sum, i) => sum + priceFor(PRODUCTS.find(x => x.id === i.id), i.size) * i.qty, 0);
+  }
+  function renderCart() {
+    cart = cart.filter(i => PRODUCTS.some(p => p.id === i.id));
+    $("cartCount").textContent = cart.reduce((n, i) => n + i.qty, 0);
+    if (cart.length === 0) {
+      $("items").innerHTML = '<p class="empty">Keranjang masih kosong. Pilih kopi dari daftar, lalu tekan Ke keranjang.</p>';
+    } else {
+      $("items").innerHTML = cart.map((i, idx) => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        const size = SIZES.find(s => s.id === i.size);
+        return `<div class="item">
+          <strong>${p.name}</strong>
+          <span class="line-total">${rupiah(priceFor(p, i.size) * i.qty)}</span>
+          <span class="meta">${size.label} · ${i.grind}</span><span></span>
+          <div class="qty">
+            <button data-act="dec" data-idx="${idx}" aria-label="Kurangi jumlah">&minus;</button>
+            <span>${i.qty}</span>
+            <button data-act="inc" data-idx="${idx}" aria-label="Tambah jumlah">+</button>
+            <button class="remove" data-act="del" data-idx="${idx}">Hapus</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    $("total").textContent = rupiah(cartTotal());
+    $("checkoutBtn").disabled = cart.length === 0;
+  }
+  $("items").addEventListener("click", e => {
+    const act = e.target.dataset.act;
+    if (!act) return;
+    const idx = Number(e.target.dataset.idx);
+    if (act === "inc") cart[idx].qty += 1;
+    if (act === "dec") cart[idx].qty = Math.max(1, cart[idx].qty - 1);
+    if (act === "del") cart.splice(idx, 1);
+    saveCart(); renderCart();
+  });
+
+  function openCart() { $("drawer").classList.add("open"); $("overlay").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("closeCart").focus(); }
+  function closeCart() { $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); $("openCart").focus(); }
+  $("openCart").addEventListener("click", openCart);
+  $("closeCart").addEventListener("click", closeCart);
+  $("overlay").addEventListener("click", closeCart);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeCart(); });
+
+  $("checkoutBtn").addEventListener("click", () => {
+    const name = $("custName").value.trim();
+    const addr = $("custAddr").value.trim();
+    if (!name || !addr) { $("formError").textContent = "Isi nama penerima dan alamat pengiriman dulu."; return; }
+    $("formError").textContent = "";
+    const lines = cart.map(i => {
+      const p = PRODUCTS.find(x => x.id === i.id);
+      const size = SIZES.find(s => s.id === i.size);
+      return `- ${p.name}, ${size.label}, ${i.grind}, ${i.qty}x = ${rupiah(priceFor(p, i.size) * i.qty)}`;
+    });
+    const msg = `Halo Sangrai Nusa, saya mau pesan:\n${lines.join("\n")}\n\nTotal: ${rupiah(cartTotal())} (belum termasuk ongkir)\nNama: ${name}\nAlamat: ${addr}`;
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+
+  // Menu mobile
+  $("menuToggle").addEventListener("click", () => {
+    const open = $("nav").classList.toggle("open");
+    $("menuToggle").setAttribute("aria-expanded", String(open));
+  });
+  $("nav").addEventListener("click", e => {
+    if (e.target.tagName === "A") { $("nav").classList.remove("open"); $("menuToggle").setAttribute("aria-expanded", "false"); }
+  });
+
+  $("year").textContent = new Date().getFullYear();
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
